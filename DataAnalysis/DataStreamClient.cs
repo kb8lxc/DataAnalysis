@@ -4,6 +4,8 @@ using System.Net.Sockets;
 using System.Threading;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
+namespace DataAnalysis;
+
 public class DataStreamClient: IDisposable
 {
   private TcpClient tcpClient;

@@ -5,12 +5,12 @@ using System.Text.Json;
 
 
 
-//const string basePath = @"C:\repos\DataAnalysis\DataAnalysis\";
-//var file1 = File.ReadAllBytes(Path.Combine(basePath, "file1.dat"));
-//var file2 = File.ReadAllBytes(Path.Combine(basePath, "file2.dat"));
+const string basePath = @"~/Development/DataAnalysis/DataAnalysis/";
+byte[] file1 = File.ReadAllBytes(Path.Combine(basePath, "file1.dat"));
+byte[] file2 = File.ReadAllBytes(Path.Combine(basePath, "file2.dat"));
 
-//var fData = Utilities.ExtractData(file1);
-//var fData2 = Utilities.ExtractData(file2);
+FileData fData = Utilities.ExtractData(file1);
+FileData fData2 = Utilities.ExtractData(file2);
 
 
 using DataStreamClient client = new();

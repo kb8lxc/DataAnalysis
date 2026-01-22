@@ -19,9 +19,12 @@ using DataStreamClient client = new();
 client.DataReceived += (sender, data) =>
 {
   // Print the received binary data (this is just a sample)
-  var extractedData = Utilities.ExtractData(data);
+  FileData extractedData = Utilities.ExtractData(data);
+
   extractedData.ImageData = null;
-  var json = JsonSerializer.Serialize(extractedData,new JsonSerializerOptions { DefaultIgnoreCondition= System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull });
+
+  string json = JsonSerializer.Serialize(extractedData, new JsonSerializerOptions { DefaultIgnoreCondition= System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull });
+
   Console.WriteLine("Data received : \n" +  json);
 };
 
